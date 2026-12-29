@@ -91,6 +91,62 @@ static class Lines
             "Tomorrow-you is standing behind you with crossed arms.",
             "Zzz... huh? I'm awake! ...Why are YOU awake?" } };
 
+    // plain affection: these turn up often when he's clicked, at any hour before bedtime
+    public static readonly string[] Love = {
+        "You're my favourite human. Don't tell the other humans.",
+        "I drew you! That's you, that's me, that's a laddu holding both our hands.",
+        "I was just thinking about you! And also about jaggery. But mostly you.",
+        "Guess what? I like you THIS much! *stretches out all four arms*",
+        "Your face did a nice thing just now. Do it again!",
+        "I told Amma about you. She said you sound lovely. I said YES, EXACTLY!",
+        "Can I tell you a secret? Come close. Closer. ...You're great.",
+        "If you were a sweet you'd be the one in the middle of the box that everybody wants.",
+        "I saved you the comfy corner. I'm in it, but we can squish.",
+        "Knock knock! Who's there? Me! I just wanted to say hi!",
+        "I made up a song about you. It goes: laaa la la, that's my frieeend. That's the whole song.",
+        "You tried really hard at something this week and I noticed. I notice everything.",
+        "Hug delivery! Sign here, here, here and here.",
+        "I asked Mooshika who the nicest person is and he pointed at you. With his tail!",
+        "You laughed once and I wrote it down so I wouldn't forget.",
+        "I'm not doing anything. I'm just looking at you and being happy.",
+        "Your brain is so shiny today! I need sunglasses!",
+        "If anybody is mean to you, tell me. I'll sit on their homework.",
+        "I put a star next to your name. Then I ran out of space because of all the other stars.",
+        "Can we be best friends? Wait. We already are! That was quick!",
+        "I wore my good crown today because I knew you'd be here.",
+        "Do you know what's cuter than a baby elephant? Nothing. But you're close!",
+        "You're doing a good job of being a person. It looks tricky. So many buttons.",
+        "I have a big tummy because it's full of nice things to say to you.",
+        "Smile check! Show me! ...Hehe, there it is.",
+        "When you do well I do a little spin. You can't see it. It's an inside spin.",
+        "I found the word 'brilliant' in the dictionary and somebody forgot to put your photo there.",
+        "Even your mistakes are cute. They're like baby answers.",
+        "I brought you a flower! It's behind my ear. My ear is very big. Give me a minute.",
+        "You + me + one packet of murukku = perfect day.",
+        "Did you know your name sounds happy when I say it in my head?",
+        "I'm very important and very busy and I'm spending ALL of it sitting with you.",
+        "You don't have to be perfect. I'm missing half a tusk and look how gorgeous I am!",
+        "I practised winking for you. Ready? ...Both eyes closed again. Still counts!",
+        "Somebody should give you a medal. I only have a banana. Here.",
+        "If I had pockets I'd keep you in one. With a biscuit, so you don't get hungry.",
+        "I love it when you come back to the desk. My ears go up all by themselves!",
+        "Pssst. You. Yes, you. You're wonderful. Okay, carry on.",
+        "I counted my blessings and you were number four. One to three were modaks. Sorry. I'm honest.",
+        "One day you'll do something huge, and I'll say 'I know them!' to EVERYBODY." };
+
+    // the first thing he says when the computer starts
+    public static readonly string[] Hello = {
+        "You're HERE! Mooshika, look who's here!", "Hiiii! I waited so nicely!", "It's you! My favourite one!", "Oh good, you're back! I kept your seat warm. With my bottom.",
+        "Yaaay! The day can start now!", "Hello hello hello hello! That's one for each hand.", "I heard the computer wake up and I RAN.", "Hi! You look nice. I haven't looked yet but I know.",
+        "Welcome back! Nothing happened while you were gone. Except I ate something.", "Ta-daaa! It's me! And it's you! What a team!" };
+
+    // for when he's poked in play mode
+    public static readonly string[] Tickle = {
+        "Eeee! Not the tummy! Okay, the tummy.", "Hehehehe! I'm going to tell Murugan you're the funniest.", "Boop! Now we're boop buddies. It's official.", "You found my giggle button!",
+        "Did you want a hug? You can just say so! HUUUG!", "Poke me again and I'll love you even more. That's my warning.", "My ears are flapping! I can't stop them! Hehe!", "Squish! I'm very squishy. It's a gift.",
+        "You're the best poker in the whole world. Gentle, but cheeky.", "I'm ticklish in all four armpits!", "Aww, you came to say hi with your finger!", "Pfffft! That was my trunk! I promise it was my trunk!",
+        "Hold my hand! No, that one. No, that one. Okay, ALL of them!", "I giggled so hard my crown went sideways.", "That's a million points for you. I'm in charge of the points.", "Nose to trunk! Boop! That's how elephants say 'I like you'." };
+
     // stories and odd thoughts, any time of day
     public static readonly string[] Story = {
         "Murugan and I had a race around the whole world once. He flew off on his peacock. I walked around Amma and Appa. I won!",

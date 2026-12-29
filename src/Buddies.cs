@@ -14,7 +14,7 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Desk Buddies")]
-[assembly: AssemblyVersion("2.1.2.0")]
+[assembly: AssemblyVersion("2.2.0.0")]
 
 static class Native
 {
@@ -227,7 +227,8 @@ class Buddy : Form
         timer.Interval = 200; timer.Tick += delegate { Tick(); }; timer.Start();
         if (Get("boot", "1") == "1") SetBoot(true); // starts with Windows unless switched off in the menu
         if (how == "--updated") Say(Deal("updated", Lines.Updated), 9, true); else if (how == "--installed" && Get("met", "0") == "1") Say("I live here now! " + (Installer.OnDesktop ? "I put my shortcut on your desktop. " : "") + "I'll fetch new versions of me all by myself!", 11, true);
-        if (how != "") slotSeen = SlotKey();
+        if (how == "" && Get("met", "0") == "1" && Slot != 5) Say(Deal("hello", Lines.Hello), 8, false);
+        if (how != "" || say != null) slotSeen = SlotKey();
         if (Get("met", "0") == "0") { Set("met", "1"); Say("Hello! Double-click me to play. Right-click me for everything else.", 14, true); slotSeen = SlotKey(); }
     }
 
@@ -313,7 +314,7 @@ class Buddy : Form
         if (often && c.Month == 1 && c.Day == 15) return Deal("pongal", Lines.Pongal);
         if (often && c.Month == 1 && c.Day == 1) return Deal("newyear", Lines.NewYear);
         if (often && c.Month == 4 && c.Day == 14) return Deal("puthandu", Lines.Puthandu);
-        if (Slot < 4 && rnd.Next(4) == 0) return Deal("story", Lines.Story);
+        int mood = Slot < 5 ? rnd.Next(10) : 9; if (mood < 5) return Deal("love", Lines.Love); if (mood < 7 && Slot < 4) return Deal("story", Lines.Story);
         return Deal("slot" + Slot, Lines.Slot[Slot]);
     }
 
@@ -330,7 +331,7 @@ class Buddy : Form
         CocoTick(n, dt);
         if (n > checkAt) { checkAt = n + 6 * 3600; if (Get("update", "1") == "1") Installer.Look(); }
         if (Installer.Ready && !play && focusEnd == null && say == null && !menu.Visible && Application.OpenForms.Count < 2 && Installer.Swap()) { quitting = true; Close(); return; } // only ever while he's sitting quietly
-        if (asked && !Installer.Busy && !Installer.Ready) { asked = false; Say("I checked! I'm already the newest me. (" + Installer.Mine + ")", 5, true); }
+        if (asked && !Installer.Busy && !Installer.Ready) { asked = false; if (Installer.Offline) Say("I tried to look, but I can't find the internet! Is it hiding?", 6, true); else Say("I checked! I'm already the newest me. (" + Installer.Mine + ")", 5, true); }
         if (ballTo > 0 && n > ballTo) TossBack();
         if (pose != null && n > poseUntil) pose = null;
         if (n > blinkAt) { blinkEnd = n + 0.22; blinkAt = n + 4 + rnd.NextDouble() * 6; }
@@ -492,7 +493,7 @@ class Buddy : Form
         else { losses++; s += Deal("rwin", Lines.RpsIWin); Pose("happy", 2.5); }
         Say(s + " (You " + wins + ", me " + losses + ")");
     }
-    void Poke() { Pose("happy", 2.2); Say(Deal("bless", Lines.Bless)); }
+    void Poke() { Pose("happy", 2.2); Say(rnd.Next(5) < 3 ? Deal("tickle", Lines.Tickle) : Deal("bless", Lines.Bless)); }
 
     // ---------- the coconut ----------
     // 0 nothing, 1 writing, 2 resting on the stone, 3 being lifted, 4 thrown, 5 broken

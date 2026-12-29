@@ -104,9 +104,10 @@ static class Installer
     }
 
     // ---- update: version.txt holds the newest version number, then the SHA-256 of DeskBuddies-Setup.exe
+    public static volatile bool Offline;
     static byte[] Newest(Version have, out Version online)
     {
-        online = null;
+        online = null; Offline = false;
         try
         {
             ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072; // TLS 1.2
@@ -116,7 +117,7 @@ static class Installer
             if (!string.Equals(sum, l[1], StringComparison.OrdinalIgnoreCase)) return null; // damaged or half-published: try again later
             online = v; return b;
         }
-        catch (Exception) { return null; } // offline: carry on with what we have
+        catch (Exception) { Offline = true; return null; } // offline: carry on with what we have
     }
     static byte[] Fetch(string file)
     {
